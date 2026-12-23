@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
 
 env:
-  APP_NAME: "Super Driving 2"          # uygulamanın ismi
-  APP_ID: "superdriving2.apk"  # küçük harf, Türkçe karakter ve boşluk yok
+  APP_NAME: "Super Driving 2"         # uygulamanın ismi
+  APP_ID: "com.ornek.uygulamam"  # küçük harf, Türkçe karakter ve boşluk yok
 
 jobs:
   build:
@@ -38,6 +38,10 @@ jobs:
       - name: Mikrofon izni
         run: |
           sed -i 's|</manifest>|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n</manifest>|' android/app/src/main/AndroidManifest.xml
+
+      - name: Dikey ekran
+        run: |
+          sed -i 's|android:name=".MainActivity"|android:name=".MainActivity" android:screenOrientation="portrait"|' android/app/src/main/AndroidManifest.xml
 
       - name: Tam ekran
         run: |
